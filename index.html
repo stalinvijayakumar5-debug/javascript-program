@@ -1,1 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Guess the Number</title>
+<style>
+div
+{
+    margin: 150px;
+    border-color: rgb(0, 217, 255);
+    border-width: 5px;
+    border-style:solid;
+    width:200px;
+    height:200px ;
+    
+}
+button
+{
+    margin-top:40px;
+}
+</style>
+</head>
+<body>
+    
+<center>
+    <div>
+    <h3>Guess the number between 1 to 10</h3>
 
+    <input type="number" id="one" placeholder="Enter the number">
+    <button onclick="check()">Enter</button>
+<p id="result"></p>
+</div>
+</center>
+<script>
+var n = 0;
+var n1 = 0;
+
+function check()
+{
+    var num1, num2;
+
+    num1 = Number(document.getElementById("one").value);
+    num2 = Math.floor(Math.random() * 10) + 1;
+
+    if(num1 == num2)
+    {
+        n = n + 1;
+        document.getElementById("result").innerHTML = "You won " + n + " times";
+    }
+    else
+    {
+        n1 = n1 + 1;
+        document.getElementById("result").innerHTML = "You lost " + n1 + " times";
+    }
+}
+</script>
+</body>
+</html>
