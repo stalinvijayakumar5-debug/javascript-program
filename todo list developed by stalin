@@ -1,1 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>my website</title>
+    </head>
+    <body id="body">
+        <input type="text" id="text"placeholder="enter the task">
+        <button onclick="add()">ADD</button>
+    <button onclick="remove1()">REMOVE</button>
+    <button onclick="remove2()">REMOVE1</button>
+    <br>
+    <input type="text" id="update" placeholder="enter the updated task">
+    <button onclick="edit()">EDIT</button>
+<script>
 
+       function add()
+       {
+       var body=document.getElementById("body");
+        tag=document.createElement("h1");
+       tag.textContent=document.getElementById("text").value;
+       body.append(tag);
+       
+       }
+       function remove1()
+       {
+      tag1=document.querySelector("h1");
+      tag1.remove()
+      
+       }
+        function remove2()
+       {
+       tag.remove();
+       }
+       function edit()
+       {
+       tag.textContent=document.getElementById("update").value; 
+      }
+
+    </script>
+    </body>
+</html>
