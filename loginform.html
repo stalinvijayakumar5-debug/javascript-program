@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form</title>
+
+    <style>
+        form {
+            margin-top: 100px;
+        }
+
+        button {
+            width: 150px;
+        }
+
+        #one {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<center>
+<table border="1">
+<form>
+
+<tr>
+    <td>Name</td>
+    <td><input type="text" id="name" placeholder="Enter the Name"></td>
+</tr>
+
+<tr>
+    <td>Age</td>
+    <td><input type="number" id="age" placeholder="Enter the age"></td>
+</tr>
+
+<tr>
+    <td>Gender</td>
+    <td>
+        <input type="radio" id="r1" name="gender" value="Male"> Male
+        <input type="radio" id="r2" name="gender" value="Female"> Female
+    </td>
+</tr>
+
+<tr>
+    <td>Course</td>
+    <td><input type="text" id="course" placeholder="Enter the course"></td>
+</tr>
+
+<tr>
+    <td>Email</td>
+    <td><input type="email" id="Gmail" placeholder="Enter the email"></td>
+</tr>
+
+<tr>
+    <td colspan="2">
+        <button type="button" style="background-color: aqua; margin-left: 20%;" onclick="press()">SAVE</button>
+    </td>
+</tr>
+
+</form>
+</table>
+</center>
+
+<center>
+<table border="1" id="one"> 
+    <th>Name</th>
+     <th>Age</th>
+      <th>Gender</th>
+    <th>Gmail</th>
+    <th>Course</th>
+
+
+</table>
+</center>
+
+<script>
+
+function press()
+{
+ var name=document.getElementById("name").value;
+ var age=document.getElementById("age").value;
+var gender = document.querySelector('input[name="gender"]:checked');
+ var gmail=document.getElementById("Gmail").value;
+  var Course=document.getElementById("course").value;
+
+  var row=document.createElement("tr");
+  var table=document.getElementById("one")
+  table.append(row);
+  var data1=document.createElement("td");
+  data1.textContent=name;
+  row.append(data1)
+
+   var data2=document.createElement("td");
+  data2.textContent=age;
+  row.append(data2)
+
+  var data3=document.createElement("td");
+  data3.textContent=gender.value;
+  row.append(data3);
+
+   var data4=document.createElement("td");
+  data4.textContent=gmail;
+  row.append(data4);
+
+   var data5=document.createElement("td");
+  data5.textContent=Course;
+  row.append(data5);
+}
+
+</script>
+
+</body>
+</html>
