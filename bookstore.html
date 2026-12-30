@@ -1,0 +1,201 @@
+<!DOCTYPE html >
+<html>
+    <head>
+        <title> Bookstore 📖</title>
+        <style>
+            h1
+            {
+             background-color: rgb(160, 95, 146);
+             height:60px;
+             margin-top: 7px;
+             padding-top: 10px;
+             padding-left:5px;
+            }
+            .ui
+            {
+                background-color:rgb(160, 95, 146);
+                position:fixed;
+                bottom:40px;
+                right: 30px;
+                border-radius: 50%;
+                height:70px;
+                width:65px;
+                border-width:1px;
+                border-color:rgb(160, 95, 146);
+                border-style: solid;
+            }
+           .one
+            {
+                 z-index: 1;
+                  background-color:black;
+                 width: 100%;
+                height: 100%;
+                position:absolute;
+                left: 0px;
+                top: 0px;
+                opacity:0.8;
+                display:none;
+            }
+            .two
+            {
+             width: 40%;
+             height: 40%;
+             background-color:rgb(160, 95, 146);;
+             padding: 20px;
+             position:absolute;
+             z-index: 2;
+             display: none;
+             margin-left: 30%;
+            
+             
+            }
+            .book
+            {
+                border: transparent;
+                background-color: transparent;
+                color: black;
+                width: 50%;
+                height:10%;
+                font-size: 20px;
+          
+            }
+            .book::placeholder {
+    color: black;
+}
+             .control
+             {
+                font-size: 20px;
+                background-color: black;
+                color: white;
+                border: radius 10px;
+                margin-top:10px;
+                border-color: black;
+                border-style: solid;
+                border-width: 5px;
+                margin-right: 7px;
+             } 
+             
+             .three
+             {
+             background-color: black;
+             color: white;
+             font-size: 15px;
+             width: 20%;
+             height: 250px;
+             margin: 5px;
+             padding: 10px;
+             border-radius: 10px;
+             display:inline-block;
+             vertical-align: top;
+             }
+            
+            .childs
+             {
+             background-color: black;
+             color: white;
+             font-size: 15px;
+             width: 20%;
+             height: 250px;
+             margin: 5px;
+             padding: 10px;
+             border-radius: 10px;
+             display:inline-block;
+             vertical-align: top;
+              box-sizing: border-box;
+            overflow-wrap: anywhere;
+        
+             }
+             h2
+             {
+                color:rgb(160, 95, 146)  ;
+             }
+             .style1
+             {
+                color: white;
+                background-color: red;
+                border-color: red;
+                border-width: 1px;
+                border-style: solid;
+             }
+             
+        </style>
+
+    </head>
+
+    <body class="parent">
+        <h1>Booksy</h1>
+        <button onclick="press()" class="ui">✚</button >
+        <div class="one">
+        </div>
+        <div class="two">
+            <center>
+            <h2>ADD BOOK</h2>
+            </center>
+            <input type="text"  placeholder="Enter The Book Title"  class="book" id="i1">
+            <hr style="border-color: black; border-style: solid;">
+             <input type="text"  placeholder="Aurthor Name"  class="book" id="i2">
+         <hr style="border-color: black; border-style: solid;">
+             <input type="text"  placeholder=" short description"  class="book" id="i3"  >
+            <hr style="border-color: black; border-style: solid;">
+          <button class="control" onclick="add()"  >Add</button> 
+          <button class="control" onclick="closer()">close</button>          
+            </div>
+            <div class="three" id="div">
+             <h2 style="color:rgb(160, 95, 146) ;" id="h1">Harry porter</h2>   
+             <p>robert</p>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio laborum quasi eum libero neque, id quibusdam, accusantium iste possimus iure eligendi odio adipisci corporis dolorem eos optio? Accusantium, sunt qui.</p>
+            <button style="color:white; background-color: red; border-color:red;"  >Delete</button>    
+        </div>
+        <script>
+        function press()
+        {
+         var poplay=document.querySelector(".one");
+         poplay.style.display="block";
+         var popup=document.querySelector(".two");
+         popup.style.display="block";
+        
+        }
+         function closer()
+         {
+            var poplay=document.querySelector(".one");
+         poplay.style.display="none";
+           var popup=document.querySelector(".two");
+         popup.style.display="none"; 
+         }
+         function add()
+         {
+          
+          var div=document.createElement("div");
+             div.className="childs";
+          var h2=document.createElement("h2");
+          var p1=document.createElement("p");
+          var p2=document.createElement("p");
+           var button1=document.createElement("button");
+       
+          var i1=document.getElementById("i1");
+           var i2=document.getElementById("i2");
+            var i3=document.getElementById("i3");
+            h2.textContent=i1.value;
+            p1.textContent=i2.value;
+             p2.textContent=i3.value;
+              button1.textContent="Delete";
+              button1.className="style1";
+             button1.onclick= Deleted; 
+             
+             div.append(h2);
+            div.append(p1);
+            div.append(p2);
+            div.append(button1);
+             var parent=document.querySelector(".parent");
+              parent.append(div);
+             
+              function Deleted(event)
+              {
+              event.target.parentElement.remove();
+              }
+        
+         }
+       
+        </script>
+    </body>
+</html>
